@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الإرشاد الجماعي - الحماية من الأغراب</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4a6491;
+            font-size: 22px;
+        }
+        
+        h3 {
+            color: #4a6491;
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 25px;
+        }
+        
+        .main-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #4a6491;
+            outline: none;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: #4a6491;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4a6491;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+            text-align: center;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #2c3e50;
+        }
+        
+        .btn-print {
+            background: #27ae60;
+        }
+        
+        .btn-print:hover {
+            background: #219653;
+        }
+        
+        .btn-reset {
+            background: #e74c3c;
+        }
+        
+        .btn-reset:hover {
+            background: #c0392b;
+        }
+        
+        .btn-secondary {
+            background: #3498db;
+        }
+        
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-test {
+            background: #9b59b6;
+        }
+        
+        .btn-test:hover {
+            background: #8e44ad;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-right: 4px solid #4a6491;
+        }
+        
+        .card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .student-list {
+            list-style-type: none;
+            margin: 10px 0;
+        }
+        
+        .student-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .student-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 6px;
+            border-right: 4px solid #f1c40f;
+            margin: 15px 0;
+        }
+        
+        .session-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        .session-tab {
+            padding: 10px 20px;
+            background: #e0e6ed;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 6px 6px 0 0;
+            transition: background 0.3s;
+        }
+        
+        .session-tab.active {
+            background: #4a6491;
+            color: white;
+        }
+        
+        .session-content {
+            display: none;
+        }
+        
+        .session-content.active {
+            display: block;
+        }
+        
+        .results-section {
+            margin-top: 30px;
+        }
+        
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-table {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .stat-table th {
+            background-color: #2c3e50;
+        }
+        
+        .improvement-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .improvement-positive {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .improvement-negative {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .improvement-neutral {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .student-test-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-right: 4px solid #3498db;
+        }
+        
+        .test-controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .test-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            margin-bottom: 5px;
+        }
+        
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .significance-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .significance-yes {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .significance-no {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .motivation-scale {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .scale-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            border-right: 3px solid #e9ecef;
+        }
+        
+        .scale-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+        
+        .scale-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .scale-option input {
+            margin-bottom: 5px;
+        }
+        
+        .test-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        .test-tab {
+            padding: 10px 20px;
+            background: #e0e6ed;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 6px 6px 0 0;
+            transition: background 0.3s;
+        }
+        
+        .test-tab.active {
+            background: #4a6491;
+            color: white;
+        }
+        
+        .test-content {
+            display: none;
+        }
+        
+        .test-content.active {
+            display: block;
+        }
+        
+        .current-score {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+        
+        .add-student-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .main-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        .main-tab {
+            padding: 10px 20px;
+            background: #e0e6ed;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 6px 6px 0 0;
+            transition: background 0.3s;
+        }
+        
+        .main-tab.active {
+            background: #4a6491;
+            color: white;
+        }
+        
+        .main-content-section {
+            display: none;
+        }
+        
+        .main-content-section.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .session-tabs {
+                flex-direction: column;
+            }
+            
+            .session-tab {
+                margin-bottom: 5px;
+                border-radius: 6px;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-controls {
+                flex-direction: column;
+            }
+            
+            .test-controls .btn {
+                margin-bottom: 10px;
+            }
+            
+            .scale-options {
+                flex-wrap: wrap;
+            }
+            
+            .scale-option {
+                flex: 0 0 50%;
+                margin-bottom: 10px;
+            }
+            
+            .test-tabs {
+                flex-direction: column;
+            }
+            
+            .test-tab {
+                margin-bottom: 5px;
+                border-radius: 6px;
+            }
+            
+            .main-tabs {
+                flex-direction: column;
+            }
+            
+            .main-tab {
+                margin-bottom: 5px;
+                border-radius: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>برنامج الإرشاد الجماعي - الحماية من الأغراب</h1>
+        <p>نموذج متكامل لتخطيط وتنفيذ برنامج إرشادي للحماية من مخاطر الأغراب مع تحليل النتائج</p>
+    </header>
+    
+    <div class="main-tabs">
+        <div class="main-tab active" data-tab="program">مضامين البرنامج</div>
+        <div class="main-tab" data-tab="sessions">جلسات الإرشاد</div>
+        <div class="main-tab" data-tab="motivation">مقياس الوعي والحماية</div>
+        <div class="main-tab" data-tab="results">النتائج والإحصاءات</div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- قسم مضامين البرنامج -->
+            <div class="main-content-section active" id="program">
+                <h2>مضامين برنامج الإرشاد الجماعي للحماية من الأغراب</h2>
+                
+                <div class="form-group">
+                    <label for="programName">اسم البرنامج:</label>
+                    <input type="text" id="programName" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                </div>
+                
+                <div class="form-group">
+                    <label for="problemDefinition">تحديد المشكلة:</label>
+                    <textarea id="problemDefinition">تعرض الأطفال لمخاطر الاختطاف والاستغلال من قبل الأغراب، وضعف الوعي بالأساليب التي يستخدمها المختطفون، وعدم امتلاك المهارات اللازمة للتعامل مع المواقف الخطرة، وعدم القدرة على التمييز بين الأشخاص الموثوق بهم والأغراب.</textarea>
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label for="sessionsCount">عدد الجلسات المتوقعة:</label>
+                        <input type="number" id="sessionsCount" value="6">
+                    </div>
+                    <div>
+                        <label for="programDuration">الفترة الزمنية المتوقعة:</label>
+                        <input type="text" id="programDuration" value="3 أسابيع">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="programJustification">مسوغات أو مبررات البرنامج:</label>
+                    <textarea id="programJustification">- زيادة حالات الاختطاف والاستغلال التي تستهدف الأطفال
+- ضعف الوعي لدى الأطفال بأساليب الحماية الشخصية
+- عدم قدرة الأطفال على التمييز بين الأشخاص الآمنين والخطرين
+- الحاجة إلى تعزيز الثقة بالنفس ومهارات الرفض لدى الأطفال
+- أهمية توعية الأطفال بكيفية طلب المساعدة في المواقف الخطرة</textarea>
+                </div>
+                
+                <h3>إدارة الطلاب</h3>
+                
+                <div class="add-student-form">
+                    <h4>إضافة طالب جديد</h4>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="newStudentName">اسم الطالب:</label>
+                            <input type="text" id="newStudentName" placeholder="أدخل اسم الطالب">
+                        </div>
+                        <div>
+                            <label for="newStudentGrade">الصف والشعبة:</label>
+                            <select id="newStudentGrade">
+                                <option value="الخامس / أ">الخامس / أ</option>
+                                <option value="الخامس / ب">الخامس / ب</option>
+                                <option value="الخامس / ج">الخامس / ج</option>
+                                <option value="السادس / أ">السادس / أ</option>
+                                <option value="السادس / ب">السادس / ب</option>
+                                <option value="السادس / ج">السادس / ج</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newStudentSelection">كيفية الاختيار:</label>
+                            <input type="text" id="newStudentSelection" placeholder="مثال: توصية من المرشد">
+                        </div>
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="newStudentProblemLevel">حدة المشكلة:</label>
+                            <select id="newStudentProblemLevel">
+                                <option value="منخفضة">منخفضة</option>
+                                <option value="متوسطة" selected>متوسطة</option>
+                                <option value="مرتفعة">مرتفعة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newStudentNotes">ملاحظات:</label>
+                            <input type="text" id="newStudentNotes" placeholder="ملاحظات إضافية">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="addNewStudent()">إضافة الطالب</button>
+                </div>
+                
+                <h3>أسماء الطلبة في المجموعة الإرشادية</h3>
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>الرقم</th>
+                            <th>أسماء الطلبة</th>
+                            <th>الصف والشعبة</th>
+                            <th>كيفية اختيار الطلبة</th>
+                            <th>حدة المشكلة</th>
+                            <th>ملاحظات</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- سيتم ملء البيانات من خلال JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div class="form-group">
+                    <label for="procedures">الأساليب والوسائل والإجراءات المقترحة:</label>
+                    <textarea id="procedures">- استخدام حلقات النقاش الجماعي حول مخاطر الأغراب
+- تمثيل الأدوار لمحاكاة مواقف خطرة وتدريب الطلاب على كيفية التعامل معها
+- أنشطة تفاعلية لتعزيز مهارات الرفض والثقة بالنفس
+- استضافة مختصين في مجال حماية الطفل لتقديم نصائح عملية
+- توزيع استبيانات قبليّة وبعديّة لقياس مستوى الوعي
+- استخدام القصص المصورة والرسوم الكرتونية التوعوية
+- تدريب الطلاب على كيفية طلب المساعدة من الأشخاص الموثوقين
+- إشراك أولياء الأمور عبر ورش عمل توعوية</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="evaluation">تقويم البرنامج:</label>
+                    <textarea id="evaluation">- مقارنة نتائج الاستبيان القبلي والبعدي
+- ملاحظة التغير في سلوك الطلبة ووعيهم بمخاطر الأغراب
+- تقييم مدى مشاركة الطلبة في الأنشطة التفاعلية
+- جمع تعليقات المعلمين وأولياء الأمور حول تغير سلوك الطلاب
+- اختبار عملي لمهارات الحماية من خلال تمثيل الأدوار</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="recommendations">التوصيات:</label>
+                    <textarea id="recommendations">- الاستمرار في متابعة الطلبة بعد انتهاء البرنامج
+- تعميم البرنامج على صفوف أخرى
+- تفعيل دور أولياء الأمور في المتابعة المنزلية
+- إدراج أنشطة مماثلة في الأنشطة اللاصفية
+- توزيع نشرات توعوية للطلاب وأولياء الأمور
+- عقد ورش عمل دورية لأولياء الأمور حول حماية الأطفال</textarea>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" onclick="saveProgramData()">حفظ بيانات البرنامج</button>
+                    <button class="btn btn-print" onclick="window.print()">طباعة النموذج</button>
+                </div>
+            </div>
+            
+            <!-- قسم جلسات الإرشاد -->
+            <div class="main-content-section" id="sessions">
+                <h2>مضامين جلسات الإرشاد الجماعي للحماية من الأغراب</h2>
+                
+                <div class="session-tabs">
+                    <div class="session-tab active" data-tab="session1">الجلسة 1</div>
+                    <div class="session-tab" data-tab="session2">الجلسة 2</div>
+                    <div class="session-tab" data-tab="session3">الجلسة 3</div>
+                    <div class="session-tab" data-tab="session4">الجلسة 4</div>
+                    <div class="session-tab" data-tab="session5">الجلسة 5</div>
+                    <div class="session-tab" data-tab="session6">الجلسة 6</div>
+                </div>
+                
+                <!-- الجلسة 1 -->
+                <div class="session-content active" id="session1">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session1Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session1Date" value="الأحد 3 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session1Time">التوقيت:</label>
+                            <input type="text" id="session1Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session1Program">اسم البرنامج:</label>
+                            <input type="text" id="session1Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session1Number">رقم الجلسة:</label>
+                            <input type="text" id="session1Number" value="(1)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session1Title">عنوان الجلسة:</label>
+                        <input type="text" id="session1Title" value="التعارف ومقدمة عن الأغراب">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session1Objectives">الأهداف:</label>
+                        <textarea id="session1Objectives">- كسر الحاجز النفسي بين الطلبة
+- تعريف الطلبة بمفهوم الأغراب وأهمية الحماية منهم
+- تحديد الأشخاص الموثوق بهم في حياة الطفل
+- بناء الثقة بين الطلاب والمرشد</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session1Content">المحتوى:</label>
+                        <textarea id="session1Content">- جلسة تعارف باستخدام لعبة "كرة التعارف"
+- مناقشة مفهوم الأغراب ومن هم الأشخاص الموثوق بهم
+- نشاط "دائرة الثقة" لتحديد الأشخاص الآمنين
+- توزيع استبيان قبلي لقياس مستوى الوعي
+- عرض فيديو قصير عن أهمية الحماية من الأغراب</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session1Evaluation">التقويم:</label>
+                        <textarea id="session1Evaluation">- ملاحظة تفاعل الطلبة
+- تحليل نتائج الاستبيان القبلي
+- تقييم مشاركة الطلاب في النقاش</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session1Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session1Homework">- رسم دائرة الثقة الخاصة بالطالب
+- مناقشة الموضوع مع الوالدين وتحديد الأشخاص الآمنين معهم</textarea>
+                    </div>
+                </div>
+                
+                <!-- الجلسة 2 -->
+                <div class="session-content" id="session2">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session2Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session2Date" value="الثلاثاء 5 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session2Time">التوقيت:</label>
+                            <input type="text" id="session2Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session2Program">اسم البرنامج:</label>
+                            <input type="text" id="session2Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session2Number">رقم الجلسة:</label>
+                            <input type="text" id="session2Number" value="(2)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session2Title">عنوان الجلسة:</label>
+                        <input type="text" id="session2Title" value="أساليب الخداع التي يستخدمها الأغراب">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session2Objectives">الأهداف:</label>
+                        <textarea id="session2Objectives">- تعريف الطلبة بأساليب الخداع الشائعة التي يستخدمها المختطفون
+- تدريب الطلبة على التعرف على المحاولات المشبوهة
+- تعزيز مهارات الرفض والثقة بالنفس
+- تعليم الطلاب كيفية الابتعاد عن المواقف الخطرة</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session2Content">المحتوى:</label>
+                        <textarea id="session2Content">- مناقشة أساليب الخداع مثل (العرض بالحلوى، طلب المساعدة، الادعاء بمعرفة الوالدين)
+- تمثيل أدوار لمحاكاة مواقف خداع محتملة
+- نشاط "كيف أرفض" لتعزيز مهارات الرفض
+- تدريب على عبارات الرفض القوية مثل "لا أعرفك، ابتعد عني"
+- عرض أمثلة واقعية من خلال قصص مصورة</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session2Evaluation">التقويم:</label>
+                        <textarea id="session2Evaluation">- مراجعة أداء الطلاب في تمثيل الأدوار
+- تقييم مدى استيعاب الطلاب لأساليب الخداع
+- ملاحظة ثقة الطلاب في استخدام عبارات الرفض</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session2Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session2Homework">- تدريب على عبارات الرفض مع الوالدين
+- كتابة ثلاثة أساليب خداع تعلمها الطالب وكيفية مواجهتها</textarea>
+                    </div>
+                </div>
+                
+                <!-- الجلسة 3 -->
+                <div class="session-content" id="session3">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session3Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session3Date" value="الأحد 10 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session3Time">التوقيت:</label>
+                            <input type="text" id="session3Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session3Program">اسم البرنامج:</label>
+                            <input type="text" id="session3Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session3Number">رقم الجلسة:</label>
+                            <input type="text" id="session3Number" value="(3)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session3Title">عنوان الجلسة:</label>
+                        <input type="text" id="session3Title" value="مسافات الأمان والحدود الشخصية">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session3Objectives">الأهداف:</label>
+                        <textarea id="session3Objectives">- تعريف الطلبة بمفهوم المسافات الآمنة والحدود الشخصية
+- تدريب الطلبة على الحفاظ على مسافة آمنة من الأغراب
+- تعزيز الوعي بخصوصية الجسد والحق في الرفض
+- تعليم الطلاب كيفية التعامل مع محاولات لمس غير مرغوب فيها</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session3Content">المحتوى:</label>
+                        <textarea id="session3Content">- شرح مفهوم المسافات الآمنة باستخدام النشاط العملي
+- تمارين على تحديد المسافات المناسبة مع الأشخاص المختلفين
+- نشاط "حدود جسدي" لتعزيز مفهوم الخصوصية الجسدية
+- تدريب على الصراخ والهرب في المواقف الخطرة
+- مناقشة أماكن الجسم التي لا يجوز لأحد لمسها</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session3Evaluation">التقويم:</label>
+                        <textarea id="session3Evaluation">- مراجعة فهم الطلاب لمفهوم المسافات الآمنة
+- تقييم أداء الطلاب في التمارين العملية
+- ملاحظة ثقة الطلاب في التعبير عن حدودهم الشخصية</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session3Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session3Homework">- تطبيق مفهوم المسافات الآمنة في الحياة اليومية
+- تدريب على الصراخ القوي مع الوالدين في مكان آمن
+- تحديد ثلاثة مواقش يشعر فيها الطالب بعدم الارتياح</textarea>
+                    </div>
+                </div>
+                
+                <!-- الجلسة 4 -->
+                <div class="session-content" id="session4">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session4Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session4Date" value="الثلاثاء 12 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session4Time">التوقيت:</label>
+                            <input type="text" id="session4Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session4Program">اسم البرنامج:</label>
+                            <input type="text" id="session4Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session4Number">رقم الجلسة:</label>
+                            <input type="text" id="session4Number" value="(4)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session4Title">عنوان الجلسة:</label>
+                        <input type="text" id="session4Title" value="كيفية طلب المساعدة والهرب الآمن">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session4Objectives">الأهداف:</label>
+                        <textarea id="session4Objectives">- تدريب الطلبة على كيفية طلب المساعدة من الأشخاص المناسبين
+- تعليم الطلاب أماكن الأمان في الحي والمدرسة
+- تعزيز مهارات الهرب الآمن من المواقف الخطرة
+- تدريب الطلاب على حفظ أرقام هواتف الطوارئ والمعلومات المهمة</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session4Content">المحتوى:</label>
+                        <textarea id="session4Content">- مناقشة أماكن طلب المساعدة (الشرطة، المتاجر، المدارس، المنازل الآمنة)
+- تمثيل أدوار لمواقف طلب المساعدة والهرب الآمن
+- نشاط "أين أذهب" لتحديد أماكن الأمان في المنطقة
+- تدريب على حفظ أرقام الطوارئ ومعلومات الاتصال بالوالدين
+- استراتيجيات جذب الانتباه في المواقف الخطرة</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session4Evaluation">التقويم:</label>
+                        <textarea id="session4Evaluation">- تقييم أداء الطلاب في تمثيل أدوار طلب المساعدة
+- اختبار قدرة الطلاب على تذكر أرقام الطوارئ
+- مراجعة معرفة الطلاب بأماكن الأمان في محيطهم</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session4Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session4Homework">- حفظ أرقام هواتف الوالدين وأرقام الطوارئ
+- تحديد ثلاثة أماكن آمنة في طريق الذهاب والعودة من المدرسة
+- مناقشة خطة الهرب الآمن مع الوالدين</textarea>
+                    </div>
+                </div>
+                
+                <!-- الجلسة 5 -->
+                <div class="session-content" id="session5">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session5Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session5Date" value="الأحد 17 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session5Time">التوقيت:</label>
+                            <input type="text" id="session5Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session5Program">اسم البرنامج:</label>
+                            <input type="text" id="session5Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session5Number">رقم الجلسة:</label>
+                            <input type="text" id="session5Number" value="(5)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session5Title">عنوان الجلسة:</label>
+                        <input type="text" id="session5Title" value="الأمان الرقمي والحماية من المخاطر الإلكترونية">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session5Objectives">الأهداف:</label>
+                        <textarea id="session5Objectives">- توعية الطلبة بمخاطر الإنترنت والأغراب الإلكترونيين
+- تعليم الطلاب قواعد الأمان الرقمي الأساسية
+- تعزيز مهارات الحماية من التنمر الإلكتروني والاستغلال
+- تدريب الطلاب على الإبلاغ عن المواقف المشبوهة عبر الإنترنت</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session5Content">المحتوى:</label>
+                        <textarea id="session5Content">- مناقشة مخاطر الإنترنت ووسائل التواصل الاجتماعي
+- تمثيل أدوار لمواقف خطرة محتملة عبر الإنترنت
+- نشاط "ما أشاركه وما لا أشاركه" لتعزيز الخصوصية الرقمية
+- قواعد الأمان الرقمي (عدم مشاركة المعلومات الشخصية، عدم مقابلة الأغراب)
+- كيفية الإبلاغ عن الرسائل والمحتوى غير المناسب</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session5Evaluation">التقويم:</label>
+                        <textarea id="session5Evaluation">- تقييم فهم الطلاب لمخاطر الإنترنت
+- مراجعة معرفة الطلاب بقواعد الأمان الرقمي
+- ملاحظة وعي الطلاب بحدود المشاركة الإلكترونية</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session5Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session5Homework">- وضع قائمة بقواعد استخدام الإنترنت مع الوالدين
+- تحديد ثلاثة أمور لا يجب مشاركتها أبداً على الإنترنت
+- مناقشة تجارب الطلاب مع الإنترنت مع الوالدين</textarea>
+                    </div>
+                </div>
+                
+                <!-- الجلسة 6 -->
+                <div class="session-content" id="session6">
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session6Date">اليوم والتاريخ:</label>
+                            <input type="text" id="session6Date" value="الثلاثاء 19 تشرين الأول 2024">
+                        </div>
+                        <div>
+                            <label for="session6Time">التوقيت:</label>
+                            <input type="text" id="session6Time" value="10:00 صباحاً">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: grid; grid-template-columns: 2fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="session6Program">اسم البرنامج:</label>
+                            <input type="text" id="session6Program" value="أنا قوي وأحمي نفسي - الحماية من الأغراب">
+                        </div>
+                        <div>
+                            <label for="session6Number">رقم الجلسة:</label>
+                            <input type="text" id="session6Number" value="(6)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session6Title">عنوان الجلسة:</label>
+                        <input type="text" id="session6Title" value="تقييم الإنجازات والتخطيط للمستقبل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session6Objectives">الأهداف:</label>
+                        <textarea id="session6Objectives">- تقييم التقدم الذي أحرزه الطلبة خلال البرنامج
+- تعزيز الاستفادة من الخبرات المكتسبة
+- وضع خطط مستقبلية للاستمرار في التطوير
+- تعزيز الثقة بالنفس والقدرة على الحماية الذاتية</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session6Content">المحتوى:</label>
+                        <textarea id="session6Content">- مراجعة الإنجازات والتحديات خلال البرنامج
+- توزيع استبيان بعدي لقياس التغير في مستوى الوعي
+- نشاط "رسالة إلى نفسي في المستقبل" حول الحماية الذاتية
+- مناقشة الخطط المستقبلية للطلاب للحفاظ على سلامتهم
+- حفل ختامي وتوزيع الشهادات</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session6Evaluation">التقويم:</label>
+                        <textarea id="session6Evaluation">- مقارنة نتائج الاستبيان القبلي والبعدي
+- تقييم التقدم العام للطلبة خلال البرنامج
+- جمع تعليقات الطلاب حول البرنامج</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="session6Homework">الواجب البيتي والمتابعة:</label>
+                        <textarea id="session6Homework">- وضع خطة شخصية للحماية الذاتية
+- مشاركة ما تعلمه الطالب مع أصدقائه وأقاربه
+- الاستمرار في تطبيق مهارات الحماية في الحياة اليومية</textarea>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" onclick="saveSessionsData()">حفظ بيانات الجلسات</button>
+                    <button class="btn btn-print" onclick="window.print()">طباعة النموذج</button>
+                </div>
+            </div>
+            
+            <!-- قسم مقياس الوعي والحماية -->
+            <div class="main-content-section" id="motivation">
+                <h2>مقياس الوعي والحماية من الأغراب</h2>
+                
+                <div class="student-test-info">
+                    <h3>بيانات الطالب الحالي</h3>
+                    <div class="form-group">
+                        <label for="studentSelect">اختر الطالب:</label>
+                        <select id="studentSelect">
+                            <!-- سيتم ملء الخيارات من خلال JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="test-tabs">
+                        <div class="test-tab active" data-test="pre">الاختبار القبلي</div>
+                        <div class="test-tab" data-test="post">الاختبار البعدي</div>
+                    </div>
+                    
+                    <div class="test-content active" id="preTestContent">
+                        <div class="motivation-scale">
+                            <p>يرجى الإجابة على جميع الفقرات التالية باختيار الإجابة التي تعبر عن حالتك الحقيقية:</p>
+                            
+                            <div class="scale-options" style="background: #e9ecef; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                                <div class="scale-option"><span>موافق بشدة (5)</span></div>
+                                <div class="scale-option"><span>موافق (4)</span></div>
+                                <div class="scale-option"><span>محايد (3)</span></div>
+                                <div class="scale-option"><span>غير موافق (2)</span></div>
+                                <div class="scale-option"><span>غير موافق بشدة (1)</span></div>
+                            </div>
+                            
+                            <div id="preTestItems">
+                                <!-- سيتم إضافة فقرات المقياس هنا -->
+                            </div>
+                            
+                            <div class="current-score" id="preTestScoreDisplay">الدرجة الحالية: 0</div>
+                            
+                            <div class="test-controls">
+                                <button class="btn btn-secondary" onclick="savePreTest()">حفظ الاختبار القبلي</button>
+                                <button class="btn" onclick="clearPreTest()">مسح الإجابات</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-content" id="postTestContent">
+                        <div class="motivation-scale">
+                            <p>يرجى الإجابة على جميع الفقرات التالية باختيار الإجابة التي تعبر عن حالتك الحقيقية:</p>
+                            
+                            <div class="scale-options" style="background: #e9ecef; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                                <div class="scale-option"><span>موافق بشدة (5)</span></div>
+                                <div class="scale-option"><span>موافق (4)</span></div>
+                                <div class="scale-option"><span>محايد (3)</span></div>
+                                <div class="scale-option"><span>غير موافق (2)</span></div>
+                                <div class="scale-option"><span>غير موافق بشدة (1)</span></div>
+                            </div>
+                            
+                            <div id="postTestItems">
+                                <!-- سيتم إضافة فقرات المقياس هنا -->
+                            </div>
+                            
+                            <div class="current-score" id="postTestScoreDisplay">الدرجة الحالية: 0</div>
+                            
+                            <div class="test-controls">
+                                <button class="btn btn-secondary" onclick="savePostTest()">حفظ الاختبار البعدي</button>
+                                <button class="btn" onclick="clearPostTest()">مسح الإجابات</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn" onclick="calculateResults()">حساب النتائج والإحصاءات</button>
+                    <button class="btn btn-reset" onclick="resetAllData()">إعادة تعيين الكل</button>
+                </div>
+            </div>
+            
+            <!-- قسم النتائج والإحصاءات -->
+            <div class="main-content-section" id="results">
+                <div class="results-section">
+                    <h2>النتائج والتحليل الإحصائي</h2>
+                    
+                    <div class="charts-container">
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="improvementChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <h3>متوسطات درجات الطلاب</h3>
+                    <table class="stat-table" id="averagesTable">
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>الاختبار القبلي</th>
+                                <th>الاختبار البعدي</th>
+                                <th>الفرق</th>
+                                <th>نسبة التحسن</th>
+                                <th>دلالة إحصائية (فرق ≥ 20)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء البيانات من خلال JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <h3>ملخص النتائج الإحصائية</h3>
+                    <table class="stat-table" id="summaryTable">
+                        <thead>
+                            <tr>
+                                <th>المعامل الإحصائي</th>
+                                <th>القيمة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء البيانات من خلال JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <h3>تحليل النتائج</h3>
+                    <div id="analysisResults">
+                        <!-- سيتم ملء التحليل من خلال JavaScript -->
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-print" onclick="window.print()">طباعة التقرير</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="card">
+                <h4>تفاصيل البرنامج</h4>
+                <p><strong>الفئة المستهدفة:</strong> طلاب الصفوف الخامس والسادس</p>
+                <p><strong>شهر التنفيذ:</strong> تشرين الأول</p>
+                <p><strong>عدد الجلسات:</strong> 6 جلسات</p>
+                <p><strong>المدة:</strong> 3 أسابيع</p>
+            </div>
+            
+            <div class="card">
+                <h4>الطلاب المشاركون</h4>
+                <ul class="student-list" id="studentsStatusList">
+                    <!-- سيتم ملء قائمة حالة الطلاب من خلال JavaScript -->
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h4>معلومات المقياس</h4>
+                <p><strong>عدد الفقرات:</strong> 20 فقرة</p>
+                <p><strong>مدى الدرجات:</strong> 20 - 100</p>
+                <p><strong>تفسير النتائج:</strong></p>
+                <ul class="student-list">
+                    <li>80-100: وعي مرتفع</li>
+                    <li>60-79: وعي متوسطة</li>
+                    <li>40-59: وعي منخفضة</li>
+                    <li>20-39: وعي منخفضة جداً</li>
+                </ul>
+                <p><strong>الدلالة الإحصائية:</strong> فرق ≥ 20 نقطة</p>
+            </div>
+            
+            <div class="highlight">
+                <h4>تعليمات الاستخدام</h4>
+                <p>1. اختر طالباً من القائمة</p>
+                <p>2. انتقل بين تبويبي الاختبار القبلي والبعدي</p>
+                <p>3. أجب على جميع فقرات المقياس (20 فقرة)</p>
+                <p>4. اضغط على "حفظ الاختبار" بعد الإجابة</p>
+                <p>5. كرر الخطوات لكل الطلاب</p>
+                <p>6. اضغط على "حساب النتائج" لعرض التحليل</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات فقرات مقياس الوعي والحماية من الأغراب
+        const motivationItems = [
+            "أعرف من هم الأغراب ولماذا يجب أن أكون حذراً منهم",
+            "أستطيع التمييز بين الأشخاص الموثوق بهم والأغراب",
+            "أعرف كيف أرفض العروض المشبوهة من الأغراب",
+            "أحافظ على مسافة آمنة من الأشخاص الذين لا أعرفهم",
+            "أعرف المعلومات الشخصية التي لا يجب مشاركتها مع الأغراب",
+            "أستطيع التعرف على محاولات الخداع التي يستخدمها المختطفون",
+            "أعرف كيف أطلب المساعدة عندما أشعر بالخطر",
+            "أحفظ أرقام هواتف والديّ وأرقام الطوارئ",
+            "أعرف أماكن الأمان في حيي ومدرستي",
+            "أستطيع الصراخ بقوة لجذب الانتباه في المواقف الخطرة",
+            "أعرف حدود جسدي وأحقيتي في رفض اللمس غير المرغوب",
+            "أفهم أهمية إخبار والديّ عن أي موقف غريب أو مريب",
+            "أعرف قواعد الأمان عند استخدام الإنترنت ووسائل التواصل",
+            "أرفض مقابلة أي شخص تعرفت عليه عبر الإنترنت",
+            "أعلم أن الأغراب قد يستخدمون أساليب خداع متنوعة",
+            "أثق بمشاعري وأبتعد عن المواقف التي أشعر فيها بعدم الارتياح",
+            "أعرف كيفية الهرب الآمن من المواقف الخطرة",
+            "أستطيع التعرف على الأشخاص الآمنين الذين يمكنني طلب المساعدة منهم",
+            "أفهم أهمية البقاء مع مجموعة عند الخروج من المدرسة",
+            "أعلم أن سلامتي الشخصية هي مسؤوليتي الأولى"
+        ];
+        
+        // بيانات الطلاب - سيتم تحميلها من التخزين المحلي أو استخدام القيم الافتراضية
+        let students = [];
+        
+        // الطالب الحالي المختار
+        let currentStudentId = null;
+        let currentTestType = "pre"; // pre or post
+        
+        // تهيئة الصفحة عند تحميلها
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeStudents();
+            initializeMotivationScale();
+            loadAllData();
+            updateStudentsStatusList();
+            setupEventListeners();
+            updateStudentsTable();
+            updateStudentSelect();
+        });
+        
+        // دالة لتهيئة بيانات الطلاب
+        function initializeStudents() {
+            // بيانات الطلاب الافتراضية
+            const defaultStudents = [
+                { id: 1, name: "ادم عمر خالد الخوالدي", grade: "الخامس / أ", selection: "توصية من المرشد", problemLevel: "متوسطة", notes: "ثقة زائدة بالغرباء", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] },
+                { id: 2, name: "احمد فراس احمد داود", grade: "الخامس / ب", selection: "ملاحظة سلوكيات غير آمنة", problemLevel: "متوسطة", notes: "يقبل الهدايا من الغرباء", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] },
+                { id: 3, name: "احمد جعفر شحادة العجوري", grade: "الخامس / ج", selection: "توصية من المعلم", problemLevel: "مرتفعة", notes: "ضعف في مهارات الرفض", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] },
+                { id: 4, name: "ليث محمد منذر جمهور", grade: "السادس / أ", selection: "رغبة الطالب في التحسين", problemLevel: "منخفضة", notes: "يريد تعلم المزيد عن الحماية", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] },
+                { id: 5, name: "مهند رامي عوني حماد", grade: "السادس / ب", selection: "توصية من ولي الأمر", problemLevel: "متوسطة", notes: "استخدام مفرط للإنترنت", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] },
+                { id: 6, name: "ابراهيم جلال ايوب مصطفى", grade: "السادس / ج", selection: "ملاحظة سلوكيات غير آمنة", problemLevel: "مرتفعة", notes: "يتحدث مع الغرباء بسهولة", preTest: null, postTest: null, preTestAnswers: [], postTestAnswers: [] }
+            ];
+            
+            students = defaultStudents;
+        }
+        
+        // دالة لتهيئة فقرات مقياس الوعي والحماية
+        function initializeMotivationScale() {
+            const preContainer = document.getElementById('preTestItems');
+            const postContainer = document.getElementById('postTestItems');
+            preContainer.innerHTML = '';
+            postContainer.innerHTML = '';
+            
+            motivationItems.forEach((item, index) => {
+                const preItemDiv = document.createElement('div');
+                preItemDiv.className = 'scale-item';
+                
+                preItemDiv.innerHTML = `
+                    <p><strong>${index + 1}. ${item}</strong></p>
+                    <div class="scale-options">
+                        <div class="scale-option">
+                            <input type="radio" id="preItem${index}5" name="preItem${index}" value="5" onchange="updatePreTestScore()">
+                            <label for="preItem${index}5">5</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="preItem${index}4" name="preItem${index}" value="4" onchange="updatePreTestScore()">
+                            <label for="preItem${index}4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="preItem${index}3" name="preItem${index}" value="3" onchange="updatePreTestScore()">
+                            <label for="preItem${index}3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="preItem${index}2" name="preItem${index}" value="2" onchange="updatePreTestScore()">
+                            <label for="preItem${index}2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="preItem${index}1" name="preItem${index}" value="1" onchange="updatePreTestScore()">
+                            <label for="preItem${index}1">1</label>
+                        </div>
+                    </div>
+                `;
+                
+                const postItemDiv = document.createElement('div');
+                postItemDiv.className = 'scale-item';
+                
+                postItemDiv.innerHTML = `
+                    <p><strong>${index + 1}. ${item}</strong></p>
+                    <div class="scale-options">
+                        <div class="scale-option">
+                            <input type="radio" id="postItem${index}5" name="postItem${index}" value="5" onchange="updatePostTestScore()">
+                            <label for="postItem${index}5">5</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="postItem${index}4" name="postItem${index}" value="4" onchange="updatePostTestScore()">
+                            <label for="postItem${index}4">4</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="postItem${index}3" name="postItem${index}" value="3" onchange="updatePostTestScore()">
+                            <label for="postItem${index}3">3</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="postItem${index}2" name="postItem${index}" value="2" onchange="updatePostTestScore()">
+                            <label for="postItem${index}2">2</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" id="postItem${index}1" name="postItem${index}" value="1" onchange="updatePostTestScore()">
+                            <label for="postItem${index}1">1</label>
+                        </div>
+                    </div>
+                `;
+                
+                preContainer.appendChild(preItemDiv);
+                postContainer.appendChild(postItemDiv);
+            });
+        }
+        
+        // دالة لإعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // التبديل بين التبويبات الرئيسية
+            document.querySelectorAll('.main-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.main-content-section').forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // التبديل بين تبويبي الاختبار القبلي والبعدي
+            document.querySelectorAll('.test-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.test-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.test-content').forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    const testType = tab.getAttribute('data-test');
+                    document.getElementById(`${testType}TestContent`).classList.add('active');
+                    currentTestType = testType;
+                    
+                    // تحميل بيانات الطالب عند التبديل بين التبويبات
+                    if (currentStudentId) {
+                        loadStudentTest();
+                    }
+                });
+            });
+            
+            // التبديل بين تبويبات الجلسات
+            document.querySelectorAll('.session-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.session-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.session-content').forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // تحديث عند تغيير الطالب
+            document.getElementById('studentSelect').addEventListener('change', function() {
+                currentStudentId = parseInt(this.value);
+                loadStudentTest();
+            });
+        }
+        
+        // دالة لتحميل بيانات الطالب المحدد
+        function loadStudentTest() {
+            if (!currentStudentId) return;
+            
+            const student = students.find(s => s.id === currentStudentId);
+            if (!student) return;
+            
+            // إظهار اسم الطالب الحالي
+            document.querySelector('.student-test-info h3').innerHTML = `بيانات الطالب الحالي: <strong>${student.name}</strong>`;
+            
+            // تحميل الإجابات المحفوظة للاختبار القبلي
+            if (student.preTestAnswers && student.preTestAnswers.length > 0) {
+                student.preTestAnswers.forEach((answer, index) => {
+                    if (answer) {
+                        const radioButton = document.getElementById(`preItem${index}${answer}`);
+                        if (radioButton) radioButton.checked = true;
+                    }
+                });
+                updatePreTestScore();
+            } else {
+                clearPreTest();
+            }
+            
+            // تحميل الإجابات المحفوظة للاختبار البعدي
+            if (student.postTestAnswers && student.postTestAnswers.length > 0) {
+                student.postTestAnswers.forEach((answer, index) => {
+                    if (answer) {
+                        const radioButton = document.getElementById(`postItem${index}${answer}`);
+                        if (radioButton) radioButton.checked = true;
+                    }
+                });
+                updatePostTestScore();
+            } else {
+                clearPostTest();
+            }
+        }
+        
+        // دالة لتحديث درجة الاختبار القبلي
+        function updatePreTestScore() {
+            let totalScore = 0;
+            for (let i = 0; i < motivationItems.length; i++) {
+                const selectedOption = document.querySelector(`input[name="preItem${i}"]:checked`);
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                }
+            }
+            document.getElementById('preTestScoreDisplay').textContent = `الدرجة الحالية: ${totalScore}`;
+        }
+        
+        // دالة لتحديث درجة الاختبار البعدي
+        function updatePostTestScore() {
+            let totalScore = 0;
+            for (let i = 0; i < motivationItems.length; i++) {
+                const selectedOption = document.querySelector(`input[name="postItem${i}"]:checked`);
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                }
+            }
+            document.getElementById('postTestScoreDisplay').textContent = `الدرجة الحالية: ${totalScore}`;
+        }
+        
+        // دالة لمسح إجابات الاختبار القبلي
+        function clearPreTest() {
+            for (let i = 0; i < motivationItems.length; i++) {
+                const radioButtons = document.getElementsByName(`preItem${i}`);
+                for (let j = 0; j < radioButtons.length; j++) {
+                    radioButtons[j].checked = false;
+                }
+            }
+            updatePreTestScore();
+        }
+        
+        // دالة لمسح إجابات الاختبار البعدي
+        function clearPostTest() {
+            for (let i = 0; i < motivationItems.length; i++) {
+                const radioButtons = document.getElementsByName(`postItem${i}`);
+                for (let j = 0; j < radioButtons.length; j++) {
+                    radioButtons[j].checked = false;
+                }
+            }
+            updatePostTestScore();
+        }
+        
+        // دالة لحفظ الاختبار القبلي
+        function savePreTest() {
+            if (!currentStudentId) {
+                alert('يرجى اختيار طالب أولاً');
+                return;
+            }
+            
+            const student = students.find(s => s.id === currentStudentId);
+            if (!student) return;
+            
+            const answers = [];
+            let totalScore = 0;
+            let allAnswered = true;
+            
+            for (let i = 0; i < motivationItems.length; i++) {
+                const selectedOption = document.querySelector(`input[name="preItem${i}"]:checked`);
+                if (selectedOption) {
+                    const value = parseInt(selectedOption.value);
+                    answers.push(value);
+                    totalScore += value;
+                } else {
+                    allAnswered = false;
+                    answers.push(null);
+                }
+            }
+            
+            if (!allAnswered) {
+                alert('يرجى الإجابة على جميع الفقرات قبل الحفظ');
+                return;
+            }
+            
+            student.preTestAnswers = answers;
+            student.preTest = totalScore;
+            
+            alert(`تم حفظ الاختبار القبلي للطالب ${student.name} بنجاح! الدرجة: ${totalScore}`);
+            saveAllData();
+            updateStudentsStatusList();
+        }
+        
+        // دالة لحفظ الاختبار البعدي
+        function savePostTest() {
+            if (!currentStudentId) {
+                alert('يرجى اختيار طالب أولاً');
+                return;
+            }
+            
+            const student = students.find(s => s.id === currentStudentId);
+            if (!student) return;
+            
+            const answers = [];
+            let totalScore = 0;
+            let allAnswered = true;
+            
+            for (let i = 0; i < motivationItems.length; i++) {
+                const selectedOption = document.querySelector(`input[name="postItem${i}"]:checked`);
+                if (selectedOption) {
+                    const value = parseInt(selectedOption.value);
+                    answers.push(value);
+                    totalScore += value;
+                } else {
+                    allAnswered = false;
+                    answers.push(null);
+                }
+            }
+            
+            if (!allAnswered) {
+                alert('يرجى الإجابة على جميع الفقرات قبل الحفظ');
+                return;
+            }
+            
+            student.postTestAnswers = answers;
+            student.postTest = totalScore;
+            
+            alert(`تم حفظ الاختبار البعدي للطالب ${student.name} بنجاح! الدرجة: ${totalScore}`);
+            saveAllData();
+            updateStudentsStatusList();
+        }
+        
+        // دالة لتحديث قائمة حالة الطلاب
+        function updateStudentsStatusList() {
+            const list = document.getElementById('studentsStatusList');
+            list.innerHTML = '';
+            
+            students.forEach(student => {
+                const listItem = document.createElement('li');
+                let statusText = '';
+                
+                if (student.preTest !== null && student.postTest !== null) {
+                    statusText = `${student.name} - مكتمل`;
+                } else if (student.preTest !== null) {
+                    statusText = `${student.name} - يحتاج اختبار بعدي`;
+                } else if (student.postTest !== null) {
+                    statusText = `${student.name} - يحتاج اختبار قبلي`;
+                } else {
+                    statusText = `${student.name} - يحتاج كلا الاختبارين`;
+                }
+                
+                listItem.textContent = statusText;
+                list.appendChild(listItem);
+            });
+        }
+        
+        // دالة لحساب النتائج وعرضها
+        function calculateResults() {
+            // التأكد من وجود بيانات كافية
+            const hasPreTest = students.some(student => student.preTest !== null);
+            const hasPostTest = students.some(student => student.postTest !== null);
+            
+            if (!hasPreTest || !hasPostTest) {
+                alert('يرجى التأكد من إجراء الاختبارين القبلي والبعدي لجميع الطلاب قبل حساب النتائج');
+                return;
+            }
+            
+            // حساب المتوسطات والتحسن
+            let preTestSum = 0;
+            let postTestSum = 0;
+            let improvementSum = 0;
+            let validStudents = 0;
+            let significantImprovements = 0;
+            
+            students.forEach(student => {
+                if (student.preTest && student.postTest) {
+                    preTestSum += student.preTest;
+                    postTestSum += student.postTest;
+                    improvementSum += (student.postTest - student.preTest);
+                    
+                    // حساب عدد الطلاب ذوي التحسن ذي الدلالة الإحصائية (فرق ≥ 20)
+                    if (student.postTest - student.preTest >= 20) {
+                        significantImprovements++;
+                    }
+                    
+                    validStudents++;
+                }
+            });
+            
+            const preTestAvg = preTestSum / validStudents;
+            const postTestAvg = postTestSum / validStudents;
+            const improvementAvg = improvementSum / validStudents;
+            const improvementPercentage = ((postTestAvg - preTestAvg) / preTestAvg) * 100;
+            const significantPercentage = (significantImprovements / validStudents) * 100;
+            
+            // تحديث جدول المتوسطات
+            updateAveragesTable();
+            
+            // تحديث جدول الملخص الإحصائي
+            updateSummaryTable(preTestAvg, postTestAvg, improvementAvg, improvementPercentage, significantImprovements, significantPercentage);
+            
+            // إنشاء الرسوم البيانية
+            createCharts();
+            
+            // عرض تحليل النتائج
+            displayAnalysisResults(preTestAvg, postTestAvg, improvementAvg, improvementPercentage, significantImprovements, significantPercentage);
+            
+            // إظهار قسم النتائج
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+        
+        // دالة لتحديث جدول المتوسطات
+        function updateAveragesTable() {
+            const tableBody = document.querySelector('#averagesTable tbody');
+            tableBody.innerHTML = '';
+            
+            students.forEach(student => {
+                if (student.preTest && student.postTest) {
+                    const difference = student.postTest - student.preTest;
+                    const improvementPercentage = ((student.postTest - student.preTest) / student.preTest) * 100;
+                    
+                    let improvementBadge = '';
+                    if (difference > 0) {
+                        improvementBadge = `<span class="improvement-badge improvement-positive">+${difference}</span>`;
+                    } else if (difference < 0) {
+                        improvementBadge = `<span class="improvement-badge improvement-negative">${difference}</span>`;
+                    } else {
+                        improvementBadge = `<span class="improvement-badge improvement-neutral">${difference}</span>`;
+                    }
+                    
+                    // تحديد الدلالة الإحصائية (فرق ≥ 20)
+                    const isSignificant = difference >= 20;
+                    const significanceBadge = isSignificant ? 
+                        `<span class="significance-badge significance-yes">نعم</span>` : 
+                        `<span class="significance-badge significance-no">لا</span>`;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${student.name}</td>
+                        <td>${student.preTest}</td>
+                        <td>${student.postTest}</td>
+                        <td>${improvementBadge}</td>
+                        <td>${improvementPercentage.toFixed(2)}%</td>
+                        <td>${significanceBadge}</td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+        }
+        
+        // دالة لتحديث جدول الملخص الإحصائي
+        function updateSummaryTable(preAvg, postAvg, improvementAvg, improvementPercentage, significantImprovements, significantPercentage) {
+            const tableBody = document.querySelector('#summaryTable tbody');
+            tableBody.innerHTML = '';
+            
+            const rows = [
+                ['متوسط الاختبار القبلي', preAvg.toFixed(2)],
+                ['متوسط الاختبار البعدي', postAvg.toFixed(2)],
+                ['متوسط الفرق', improvementAvg.toFixed(2)],
+                ['نسبة التحسن الإجمالية', improvementPercentage.toFixed(2) + '%'],
+                ['عدد الطلاب ذوي التحسن ذي الدلالة', significantImprovements + ' طالب'],
+                ['نسبة الطلاب ذوي التحسن ذي الدلالة', significantPercentage.toFixed(2) + '%'],
+                ['الدلالة الإحصائية المعتمدة', 'فرق ≥ 20 نقطة']
+            ];
+            
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        // دالة لإنشاء الرسوم البيانية
+        function createCharts() {
+            const studentNames = students.map(student => student.name);
+            const preTestScores = students.map(student => student.preTest || 0);
+            const postTestScores = students.map(student => student.postTest || 0);
+            
+            // رسم بياني للمقارنة بين الاختبارين
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: studentNames,
+                    datasets: [
+                        {
+                            label: 'الاختبار القبلي',
+                            data: preTestScores,
+                            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'الاختبار البعدي',
+                            data: postTestScores,
+                            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'الدرجة'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'مقارنة أداء الطلاب في الاختبارين القبلي والبعدي'
+                        }
+                    }
+                }
+            });
+            
+            // رسم بياني للتحسن
+            const improvementScores = students.map(student => (student.postTest || 0) - (student.preTest || 0));
+            
+            const improvementCtx = document.getElementById('improvementChart').getContext('2d');
+            new Chart(improvementCtx, {
+                type: 'bar',
+                data: {
+                    labels: studentNames,
+                    datasets: [{
+                        label: 'مستوى التحسن',
+                        data: improvementScores,
+                        backgroundColor: improvementScores.map(score => 
+                            score >= 20 ? 'rgba(75, 192, 192, 0.7)' : 
+                            score > 0 ? 'rgba(255, 205, 86, 0.7)' : 
+                            score < 0 ? 'rgba(255, 99, 132, 0.7)' : 
+                            'rgba(201, 203, 207, 0.7)'
+                        ),
+                        borderColor: improvementScores.map(score => 
+                            score >= 20 ? 'rgba(75, 192, 192, 1)' : 
+                            score > 0 ? 'rgba(255, 205, 86, 1)' : 
+                            score < 0 ? 'rgba(255, 99, 132, 1)' : 
+                            'rgba(201, 203, 207, 1)'
+                        ),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'قيمة التحسن'
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'مستوى التحسن في الوعي والحماية من الأغراب للطلاب'
+                        }
+                    }
+                }
+            });
+        }
+        
+        // دالة لعرض تحليل النتائج
+        function displayAnalysisResults(preAvg, postAvg, improvementAvg, improvementPercentage, significantImprovements, significantPercentage) {
+            const analysisDiv = document.getElementById('analysisResults');
+            
+            let analysisText = '';
+            
+            if (improvementPercentage > 0) {
+                analysisText = `
+                    <div class="highlight">
+                        <h4>النتائج الإيجابية</h4>
+                        <p>أظهرت النتائج تحسناً ملحوظاً في مستوى الوعي والحماية من الأغراب لدى الطلاب بعد تنفيذ البرنامج الإرشادي، حيث بلغ متوسط التحسن ${improvementAvg.toFixed(2)} نقطة، بنسبة تحسن ${improvementPercentage.toFixed(2)}%.</p>
+                        <p>بلغ عدد الطلاب ذوي التحسن ذي الدلالة الإحصائية (فرق ≥ 20 نقطة) ${significantImprovements} طالباً، بنسبة ${significantPercentage.toFixed(2)}% من إجمالي الطلاب.</p>
+                        <p>يشير هذا التحسن إلى فعالية البرنامج الإرشادي في تحقيق أهدافه المتمثلة في تعزيز وعي الطلاب بمخاطر الأغراب وتدريبهم على مهارات الحماية الذاتية.</p>
+                    </div>
+                `;
+            } else if (improvementPercentage < 0) {
+                analysisText = `
+                    <div class="highlight">
+                        <h4>النتائج السلبية</h4>
+                        <p>أظهرت النتائج انخفاضاً في مستوى الوعي والحماية من الأغراب لدى الطلاب بعد تنفيذ البرنامج الإرشادي، حيث بلغ متوسط الانخفاض ${Math.abs(improvementAvg).toFixed(2)} نقطة، بنسبة انخفاض ${Math.abs(improvementPercentage).toFixed(2)}%.</p>
+                        <p>يشير هذا الانخفاض إلى الحاجة لمراجعة وتعديل استراتيجيات البرنامج الإرشادي لتحقيق النتائج المرجوة.</p>
+                    </div>
+                `;
+            } else {
+                analysisText = `
+                    <div class="highlight">
+                        <h4>النتائج المحايدة</h4>
+                        <p>أظهرت النتائج عدم وجود تغير ملحوظ في مستوى الوعي والحماية من الأغراب لدى الطلاب بعد تنفيذ البرنامج الإرشادي.</p>
+                        <p>يشير هذا الاستقرار إلى الحاجة لمراجعة وتطوير استراتيجيات البرنامج الإرشادي لتحقيق النتائج المرجوة.</p>
+                    </div>
+                `;
+            }
+            
+            analysisText += `
+                <div class="card">
+                    <h4>التوصيات بناءً على النتائج</h4>
+                    <ul class="student-list">
+                        <li>${significantPercentage >= 50 ? 'الاستمرار في تطبيق البرنامج الإرشادي مع توسيع نطاقه ليشمل طلاباً آخرين' : 'مراجعة وتطوير استراتيجيات البرنامج الإرشادي لتحسين فعاليته'}</li>
+                        <li>تعزيز الجوانب التي أظهرت تحسناً كبيراً في نتائج الطلاب</li>
+                        <li>توفير دعم إضافي للطلاب الذين أظهروا تحسناً محدوداً أو انخفاضاً في الأداء</li>
+                        <li>إشراك أولياء الأمور بشكل أكبر في عملية متابعة تقدم الطلاب</li>
+                        <li>تطبيق أنشطة متابعة دورية لضمان استمرارية التحسن في الوعي والحماية</li>
+                    </ul>
+                </div>
+            `;
+            
+            analysisDiv.innerHTML = analysisText;
+        }
+        
+        // دالة لإضافة طالب جديد
+        function addNewStudent() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+            const selection = document.getElementById('newStudentSelection').value.trim();
+            const problemLevel = document.getElementById('newStudentProblemLevel').value;
+            const notes = document.getElementById('newStudentNotes').value.trim();
+            
+            if (!name || !grade || !selection) {
+                alert('يرجى ملء جميع الحقول المطلوبة (الاسم، الصف، كيفية الاختيار)');
+                return;
+            }
+            
+            // إنشاء معرف فريد للطالب الجديد
+            const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+            
+            // إضافة الطالب الجديد إلى المصفوفة
+            students.push({
+                id: newId,
+                name: name,
+                grade: grade,
+                selection: selection,
+                problemLevel: problemLevel,
+                notes: notes,
+                preTest: null,
+                postTest: null,
+                preTestAnswers: [],
+                postTestAnswers: []
+            });
+            
+            // تحديث الجداول والقوائم
+            updateStudentsTable();
+            updateStudentSelect();
+            updateStudentsStatusList();
+            
+            // مسح حقول النموذج
+            document.getElementById('newStudentName').value = '';
+            document.getElementById('newStudentGrade').value = 'الخامس / أ';
+            document.getElementById('newStudentSelection').value = '';
+            document.getElementById('newStudentProblemLevel').value = 'متوسطة';
+            document.getElementById('newStudentNotes').value = '';
+            
+            alert(`تم إضافة الطالب ${name} بنجاح`);
+            saveAllData();
+        }
+        
+        // دالة لحذف طالب
+        function deleteStudent(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الطالب؟ سيتم حذف جميع بياناته بما في ذلك نتائج الاختبارات.')) {
+                students = students.filter(student => student.id !== id);
+                updateStudentsTable();
+                updateStudentSelect();
+                updateStudentsStatusList();
+                saveAllData();
+                
+                // إذا كان الطالب المحذوف هو الطالب الحالي، نعيد تعيين الطالب الحالي
+                if (currentStudentId === id) {
+                    currentStudentId = null;
+                    document.getElementById('studentSelect').value = '';
+                    clearPreTest();
+                    clearPostTest();
+                }
+                
+                alert('تم حذف الطالب بنجاح');
+            }
+        }
+        
+        // دالة لتحديث جدول الطلاب
+        function updateStudentsTable() {
+            const tableBody = document.getElementById('studentsTableBody');
+            tableBody.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>${student.grade}</td>
+                    <td>${student.selection}</td>
+                    <td>${student.problemLevel}</td>
+                    <td>${student.notes}</td>
+                    <td><button class="delete-btn" onclick="deleteStudent(${student.id})">حذف</button></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // دالة لتحديث قائمة اختيار الطلاب
+        function updateStudentSelect() {
+            const select = document.getElementById('studentSelect');
+            select.innerHTML = '';
+            
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.textContent = `${student.name} - ${student.grade}`;
+                select.appendChild(option);
+            });
+            
+            // إذا لم يكن هناك طالب محدد، نختار الأول في القائمة
+            if (students.length > 0 && !currentStudentId) {
+                currentStudentId = students[0].id;
+                select.value = currentStudentId;
+                loadStudentTest();
+            }
+        }
+        
+        // دالة لحفظ جميع البيانات
+        function saveAllData() {
+            const programData = {
+                programName: document.getElementById('programName').value,
+                problemDefinition: document.getElementById('problemDefinition').value,
+                sessionsCount: document.getElementById('sessionsCount').value,
+                programDuration: document.getElementById('programDuration').value,
+                programJustification: document.getElementById('programJustification').value,
+                procedures: document.getElementById('procedures').value,
+                evaluation: document.getElementById('evaluation').value,
+                recommendations: document.getElementById('recommendations').value,
+                students: students,
+                
+                // بيانات الجلسات
+                session1Date: document.getElementById('session1Date').value,
+                session1Time: document.getElementById('session1Time').value,
+                session1Program: document.getElementById('session1Program').value,
+                session1Number: document.getElementById('session1Number').value,
+                session1Title: document.getElementById('session1Title').value,
+                session1Objectives: document.getElementById('session1Objectives').value,
+                session1Content: document.getElementById('session1Content').value,
+                session1Evaluation: document.getElementById('session1Evaluation').value,
+                session1Homework: document.getElementById('session1Homework').value,
+                
+                session2Date: document.getElementById('session2Date').value,
+                session2Time: document.getElementById('session2Time').value,
+                session2Program: document.getElementById('session2Program').value,
+                session2Number: document.getElementById('session2Number').value,
+                session2Title: document.getElementById('session2Title').value,
+                session2Objectives: document.getElementById('session2Objectives').value,
+                session2Content: document.getElementById('session2Content').value,
+                session2Evaluation: document.getElementById('session2Evaluation').value,
+                session2Homework: document.getElementById('session2Homework').value,
+                
+                session3Date: document.getElementById('session3Date').value,
+                session3Time: document.getElementById('session3Time').value,
+                session3Program: document.getElementById('session3Program').value,
+                session3Number: document.getElementById('session3Number').value,
+                session3Title: document.getElementById('session3Title').value,
+                session3Objectives: document.getElementById('session3Objectives').value,
+                session3Content: document.getElementById('session3Content').value,
+                session3Evaluation: document.getElementById('session3Evaluation').value,
+                session3Homework: document.getElementById('session3Homework').value,
+                
+                session4Date: document.getElementById('session4Date').value,
+                session4Time: document.getElementById('session4Time').value,
+                session4Program: document.getElementById('session4Program').value,
+                session4Number: document.getElementById('session4Number').value,
+                session4Title: document.getElementById('session4Title').value,
+                session4Objectives: document.getElementById('session4Objectives').value,
+                session4Content: document.getElementById('session4Content').value,
+                session4Evaluation: document.getElementById('session4Evaluation').value,
+                session4Homework: document.getElementById('session4Homework').value,
+                
+                session5Date: document.getElementById('session5Date').value,
+                session5Time: document.getElementById('session5Time').value,
+                session5Program: document.getElementById('session5Program').value,
+                session5Number: document.getElementById('session5Number').value,
+                session5Title: document.getElementById('session5Title').value,
+                session5Objectives: document.getElementById('session5Objectives').value,
+                session5Content: document.getElementById('session5Content').value,
+                session5Evaluation: document.getElementById('session5Evaluation').value,
+                session5Homework: document.getElementById('session5Homework').value,
+                
+                session6Date: document.getElementById('session6Date').value,
+                session6Time: document.getElementById('session6Time').value,
+                session6Program: document.getElementById('session6Program').value,
+                session6Number: document.getElementById('session6Number').value,
+                session6Title: document.getElementById('session6Title').value,
+                session6Objectives: document.getElementById('session6Objectives').value,
+                session6Content: document.getElementById('session6Content').value,
+                session6Evaluation: document.getElementById('session6Evaluation').value,
+                session6Homework: document.getElementById('session6Homework').value
+            };
+            
+            localStorage.setItem('guidanceProgramData', JSON.stringify(programData));
+        }
+        
+        // دالة لحفظ بيانات البرنامج
+        function saveProgramData() {
+            saveAllData();
+            alert('تم حفظ بيانات البرنامج بنجاح!');
+        }
+        
+        // دالة لحفظ بيانات الجلسات
+        function saveSessionsData() {
+            saveAllData();
+            alert('تم حفظ بيانات الجلسات بنجاح!');
+        }
+        
+        // دالة لتحميل البيانات المحفوظة
+        function loadAllData() {
+            const savedData = localStorage.getItem('guidanceProgramData');
+            if (savedData) {
+                const programData = JSON.parse(savedData);
+                
+                // تحميل بيانات البرنامج العامة
+                document.getElementById('programName').value = programData.programName || '';
+                document.getElementById('problemDefinition').value = programData.problemDefinition || '';
+                document.getElementById('sessionsCount').value = programData.sessionsCount || '6';
+                document.getElementById('programDuration').value = programData.programDuration || '3 أسابيع';
+                document.getElementById('programJustification').value = programData.programJustification || '';
+                document.getElementById('procedures').value = programData.procedures || '';
+                document.getElementById('evaluation').value = programData.evaluation || '';
+                document.getElementById('recommendations').value = programData.recommendations || '';
+                
+                // تحميل بيانات الطلاب
+                if (programData.students && programData.students.length > 0) {
+                    students = programData.students;
+                }
+                
+                // تحميل بيانات الجلسات
+                if (programData.session1Date) document.getElementById('session1Date').value = programData.session1Date;
+                if (programData.session1Time) document.getElementById('session1Time').value = programData.session1Time;
+                if (programData.session1Program) document.getElementById('session1Program').value = programData.session1Program;
+                if (programData.session1Number) document.getElementById('session1Number').value = programData.session1Number;
+                if (programData.session1Title) document.getElementById('session1Title').value = programData.session1Title;
+                if (programData.session1Objectives) document.getElementById('session1Objectives').value = programData.session1Objectives;
+                if (programData.session1Content) document.getElementById('session1Content').value = programData.session1Content;
+                if (programData.session1Evaluation) document.getElementById('session1Evaluation').value = programData.session1Evaluation;
+                if (programData.session1Homework) document.getElementById('session1Homework').value = programData.session1Homework;
+                
+                if (programData.session2Date) document.getElementById('session2Date').value = programData.session2Date;
+                if (programData.session2Time) document.getElementById('session2Time').value = programData.session2Time;
+                if (programData.session2Program) document.getElementById('session2Program').value = programData.session2Program;
+                if (programData.session2Number) document.getElementById('session2Number').value = programData.session2Number;
+                if (programData.session2Title) document.getElementById('session2Title').value = programData.session2Title;
+                if (programData.session2Objectives) document.getElementById('session2Objectives').value = programData.session2Objectives;
+                if (programData.session2Content) document.getElementById('session2Content').value = programData.session2Content;
+                if (programData.session2Evaluation) document.getElementById('session2Evaluation').value = programData.session2Evaluation;
+                if (programData.session2Homework) document.getElementById('session2Homework').value = programData.session2Homework;
+                
+                if (programData.session3Date) document.getElementById('session3Date').value = programData.session3Date;
+                if (programData.session3Time) document.getElementById('session3Time').value = programData.session3Time;
+                if (programData.session3Program) document.getElementById('session3Program').value = programData.session3Program;
+                if (programData.session3Number) document.getElementById('session3Number').value = programData.session3Number;
+                if (programData.session3Title) document.getElementById('session3Title').value = programData.session3Title;
+                if (programData.session3Objectives) document.getElementById('session3Objectives').value = programData.session3Objectives;
+                if (programData.session3Content) document.getElementById('session3Content').value = programData.session3Content;
+                if (programData.session3Evaluation) document.getElementById('session3Evaluation').value = programData.session3Evaluation;
+                if (programData.session3Homework) document.getElementById('session3Homework').value = programData.session3Homework;
+                
+                if (programData.session4Date) document.getElementById('session4Date').value = programData.session4Date;
+                if (programData.session4Time) document.getElementById('session4Time').value = programData.session4Time;
+                if (programData.session4Program) document.getElementById('session4Program').value = programData.session4Program;
+                if (programData.session4Number) document.getElementById('session4Number').value = programData.session4Number;
+                if (programData.session4Title) document.getElementById('session4Title').value = programData.session4Title;
+                if (programData.session4Objectives) document.getElementById('session4Objectives').value = programData.session4Objectives;
+                if (programData.session4Content) document.getElementById('session4Content').value = programData.session4Content;
+                if (programData.session4Evaluation) document.getElementById('session4Evaluation').value = programData.session4Evaluation;
+                if (programData.session4Homework) document.getElementById('session4Homework').value = programData.session4Homework;
+                
+                if (programData.session5Date) document.getElementById('session5Date').value = programData.session5Date;
+                if (programData.session5Time) document.getElementById('session5Time').value = programData.session5Time;
+                if (programData.session5Program) document.getElementById('session5Program').value = programData.session5Program;
+                if (programData.session5Number) document.getElementById('session5Number').value = programData.session5Number;
+                if (programData.session5Title) document.getElementById('session5Title').value = programData.session5Title;
+                if (programData.session5Objectives) document.getElementById('session5Objectives').value = programData.session5Objectives;
+                if (programData.session5Content) document.getElementById('session5Content').value = programData.session5Content;
+                if (programData.session5Evaluation) document.getElementById('session5Evaluation').value = programData.session5Evaluation;
+                if (programData.session5Homework) document.getElementById('session5Homework').value = programData.session5Homework;
+                
+                if (programData.session6Date) document.getElementById('session6Date').value = programData.session6Date;
+                if (programData.session6Time) document.getElementById('session6Time').value = programData.session6Time;
+                if (programData.session6Program) document.getElementById('session6Program').value = programData.session6Program;
+                if (programData.session6Number) document.getElementById('session6Number').value = programData.session6Number;
+                if (programData.session6Title) document.getElementById('session6Title').value = programData.session6Title;
+                if (programData.session6Objectives) document.getElementById('session6Objectives').value = programData.session6Objectives;
+                if (programData.session6Content) document.getElementById('session6Content').value = programData.session6Content;
+                if (programData.session6Evaluation) document.getElementById('session6Evaluation').value = programData.session6Evaluation;
+                if (programData.session6Homework) document.getElementById('session6Homework').value = programData.session6Homework;
+            }
+        }
+        
+        // دالة لإعادة تعيين جميع البيانات
+        function resetAllData() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع البيانات؟ سيتم حذف جميع النتائج المحفوظة.')) {
+                localStorage.removeItem('guidanceProgramData');
+                
+                // إعادة تعيين نتائج الطلاب
+                students.forEach(student => {
+                    student.preTest = null;
+                    student.postTest = null;
+                    student.preTestAnswers = [];
+                    student.postTestAnswers = [];
+                });
+                
+                // إعادة تعيين الحقول
+                clearPreTest();
+                clearPostTest();
+                
+                // إخفاء قسم النتائج
+                if (document.getElementById('resultsSection')) {
+                    document.getElementById('resultsSection').style.display = 'none';
+                }
+                
+                // تحديث قائمة حالة الطلاب
+                updateStudentsStatusList();
+                
+                alert('تم إعادة تعيين جميع البيانات بنجاح');
+            }
+        }
+    </script>
+</body>
+</html>
